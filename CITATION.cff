@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Code for: Rating-Aware Delivery-Date Quoting with Censoring-Adjusted Conformal Upper Bounds in E-Commerce"
+authors:
+  - name: "Anonymous"
+version: "1.0.0"
+date-released: "2026-12-31"
+license: MIT
+keywords: [due-date quoting, lead-time quotation, conformal prediction, censoring, IPCW, online ratings, e-commerce, Olist]
+preferred-citation:
+  type: article
+  title: "Rating-Aware Delivery-Date Quoting with Censoring-Adjusted Conformal Upper Bounds in E-Commerce"
+  authors:
+    - name: "Anonymous"
+  journal: "Computers & Industrial Engineering"
+  year: 2026
+  notes: "Manuscript under double-anonymised review"
