@@ -1,5 +1,7 @@
 # Rating-aware delivery-date quoting under censoring: code and outputs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25829618.svg)](https://doi.org/10.5281/zenodo.25829618)
+
 Replication package for the article
 
 > Dong Bui-Huu and Khuong Nguyen-An. *Rating-Aware Delivery-Date Quoting with Censoring-Adjusted Conformal Upper
@@ -7,7 +9,8 @@ Replication package for the article
 
 The repository contains the code that rebuilds the study sample from the public Olist data, runs every experiment and
 check, and regenerates every table, figure and number reported in the article, together with the outputs of the
-reported run. Release v1.0.0 is the version used in the article.
+reported run. Release v1.0.0 is the version used in the article. It is archived on Zenodo with the DOI
+[10.5281/zenodo.25829619](https://doi.org/10.5281/zenodo.25829619); the DOI [10.5281/zenodo.25829618](https://doi.org/10.5281/zenodo.25829618) refers to all versions.
 
 ## Contents
 
