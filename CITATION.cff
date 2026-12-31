@@ -17,6 +17,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25829619"
     description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25832582"
+    description: "Version 1.0.1, the code of the article"
 repository-code: "https://github.com/buihuudong19/rating-aware-delivery-date-quoting-under-censoring-artifact"
 keywords: [due-date quoting, lead-time quotation, conformal prediction, censoring, IPCW, online ratings, e-commerce, Olist]
 preferred-citation:
