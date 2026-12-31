@@ -6,7 +6,7 @@ authors:
     given-names: "Dong"
     orcid: "https://orcid.org/0009-0007-6617-8505"
     affiliation: "Faculty of Management Information Systems, Ho Chi Minh University of Banking"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-31"
 license: MIT
 doi: "10.5281/zenodo.25829618"
@@ -16,7 +16,7 @@ identifiers:
     description: "All versions (concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25829619"
-    description: "Version 1.0.0, the code of the article"
+    description: "Version 1.0.0"
 repository-code: "https://github.com/buihuudong19/rating-aware-delivery-date-quoting-under-censoring-artifact"
 keywords: [due-date quoting, lead-time quotation, conformal prediction, censoring, IPCW, online ratings, e-commerce, Olist]
 preferred-citation:

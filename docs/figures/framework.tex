@@ -1,0 +1,110 @@
+%% framework.tex: Figure 1 of the article, the three-stage framework (standalone TikZ).
+%% Build: pdflatex framework.tex -> framework.pdf, drawn at the text width of the article (494.5 pt).
+%% The same file is Figs/framework.tex of the LaTeX sources and docs/figures/framework.tex of the code repository.
+%% It reads ../Macros/macro.tex and ../Macros/results.tex when they exist (LaTeX sources); otherwise it defines the
+%% two values it needs: the notation of the platform's promise and the number of rolling origins (config.yaml).
+\pdfinfoomitdate=1 \pdfsuppressptexinfo=-1 \pdftrailerid{}
+\pdfinfo{/Producer (pdfTeX)}
+\RequirePackage{fix-cm}
+\documentclass[border=0.5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1]{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\renewcommand{\familydefault}{\sfdefault}
+\InputIfFileExists{../Macros/macro.tex}{}{}
+\InputIfFileExists{../Macros/results.tex}{}{}
+\providecommand{\Polist}{P^{\mathrm{O}}}
+\providecommand{\NOrigins}{30}
+
+% Colours of the graphical abstract (Okabe-Ito and tints)
+\definecolor{fgClient}{HTML}{009E73}
+\definecolor{fgAccent}{HTML}{D55E00}
+\definecolor{fgInk}{HTML}{333333}
+\definecolor{fgGrey}{HTML}{6E7377}
+\definecolor{gaNavy}{HTML}{005486}
+\definecolor{gaNavyTint}{HTML}{E6F0F8}
+\definecolor{gaAccentTint}{HTML}{FCEEE6}
+\definecolor{gaAccentEdge}{HTML}{E69E66}
+\definecolor{gaGreenTint}{HTML}{E6F6F1}
+\definecolor{gaGreenEdge}{HTML}{4CBB9D}
+\definecolor{gaGreyTint}{HTML}{F2F3F4}
+
+\newcommand{\fsHead}{\fontsize{7.0bp}{8.4bp}\selectfont\bfseries}
+\newcommand{\fsTitle}{\fontsize{6.6bp}{7.8bp}\selectfont\bfseries}
+\newcommand{\fsBody}{\fontsize{6.2bp}{7.5bp}\selectfont}
+\newcommand{\fsLab}{\fontsize{6.6bp}{7.8bp}\selectfont}
+
+\tikzset{
+  band/.style={rounded corners=5bp, line width=0.9bp},
+  flow/.style={line width=0.9bp, -{Stealth[length=4.4bp,width=3.6bp,inset=1.1bp]}, fgInk},
+  lab/.style={font=\fsLab, text=fgInk, inner sep=0.8bp},
+}
+% \bandhead{x0}{x1}{y top}{colour}{number}{text}
+\newcommand{\bandhead}[6]{%
+  \fill[#4, rounded corners=2.5bp] (#1+3.5,#3-3.5) rectangle (#2-3.5,#3-16);
+  \node[anchor=center, inner sep=0bp, text=white, font=\fsHead] at ($(#1,#3-9.75)!0.5!(#2,#3-9.75)$)
+    {\tikz[baseline=(n.base)]\node[circle, draw=white, line width=0.5bp, inner sep=0bp, minimum size=7.4bp,
+       font=\fontsize{5.6bp}{5.6bp}\selectfont\bfseries, text=white] (n) {#5};\hspace{0.45em}#6};}
+% \cardbox{name}{x0}{x1}{y top}{y bottom}{edge}{title}{body}
+\newcommand{\cardbox}[8]{%
+  \filldraw[fill=white, draw=#6, line width=0.8bp, rounded corners=3bp] (#2,#4) rectangle (#3,#5);
+  \coordinate (#1-w) at (#2,{(#4+#5)/2}); \coordinate (#1-e) at (#3,{(#4+#5)/2});
+  \coordinate (#1-n) at ({(#2+#3)/2},#4); \coordinate (#1-s) at ({(#2+#3)/2},#5);
+  \node[anchor=center, inner sep=0bp, font=\fsBody, text=fgInk, align=center] at ({(#2+#3)/2},{(#4+#5)/2})
+    {{\fsTitle #7}\\[2.6bp] #8};}
+
+\begin{document}
+\begin{tikzpicture}[x=1bp, y=1bp]
+  \useasboundingbox (-0.5,-0.5) rectangle (495,186.5);
+
+  % ---- bands ------------------------------------------------------------
+  \filldraw[band, fill=gaNavyTint, draw=gaNavy] (76,96) rectangle (264,186);
+  \bandhead{76}{264}{186}{gaNavy}{1}{STAGE 1\ \ Calibrated upper bound}
+  \filldraw[band, fill=gaGreenTint, draw=fgClient] (289,96) rectangle (397,186);
+  \bandhead{289}{397}{186}{fgClient}{3}{STAGE 3\ \ Promises}
+  \filldraw[band, fill=gaAccentTint, draw=fgAccent] (160,0) rectangle (397,72);
+  \bandhead{160}{397}{72}{fgAccent}{2}{STAGE 2\ \ Rating response to the deviation $S = D - P$}
+
+  % ---- stage 1 ------------------------------------------------------------
+  \cardbox{model}{81}{165}{164}{101}{gaNavy}{Quantile model $\hat q_\tau(x)$}
+    {Route table, linear QR\\ XGBoost QR and AFT\\ Quantile forest\\ Plain, IPCW or censored fit}
+  \cardbox{conf}{181}{259}{164}{101}{gaNavy}{One-sided conformal}
+    {Split, Mondrian, adaptive\\ IPCW weights for orders\\ in transit at the origin\\ Tail term beyond $K$}
+  \node[anchor=north, inner sep=0bp, font=\fontsize{6.0bp}{7.2bp}\selectfont\itshape, text=gaNavy] at (170,92)
+    {Refitted at each of \NOrigins{} rolling origins};
+
+  % ---- stage 3 ------------------------------------------------------------
+  \cardbox{policy}{294}{392}{164}{101}{fgClient}{Rating-aware policy}
+    {$\min\ \tfrac1n \sum_i \rho_i(P_i)$\\[1.8bp] s.t.\ $\tfrac1n \sum_i P_i \le L$\\[1.8bp]
+     $\rho_i(P) = \sum_d \hat p_i(d)\, r(d\!-\!P)$\\ Lagrangian sweep}
+
+  % ---- stage 2 ------------------------------------------------------------
+  \cardbox{aipw}{165}{272}{54}{5}{gaAccentEdge}{Risk of a low rating by $S$}
+    {Doubly robust (AIPW) risk by bin\\ Monotone g-formula curve $r(s)$\\ E-values}
+  \cardbox{rdd}{288}{392}{54}{5}{gaAccentEdge}{Discontinuity at $S = 0$}
+    {Honest interval for the jump\\ at the promised day\\ Survey before or after arrival}
+
+  % ---- inputs and outputs ------------------------------------------------
+  \cardbox{order}{0}{68}{164}{101}{fgGrey}{Order at purchase}
+    {Features $x$:\\ basket, price, freight\\ route, distance\\ seller, route histories\\ platform load}
+  \cardbox{rated}{0}{134}{54}{5}{fgGrey}{Delivered and rated orders}
+    {Delivery day $D$, Olist promise $\Polist$\\ Low rating $R$\\ Survey before or after arrival}
+  \cardbox{out}{418.5}{494.5}{164}{101}{fgGrey}{Evaluation}
+    {Coverage, late rate\\ Implied low ratings\\ Mean promise\\ Paired by window, Holm}
+
+  % ---- flows --------------------------------------------------------------
+  \draw[flow] (order-e) -- (model-w);
+  \draw[flow] (model-e) -- (conf-w);
+  \draw[flow] (conf-e) -- (policy-w);
+  \node[lab, above] at ($(conf-e)!0.5!(policy-w)+(0,2)$) {$U(x)$};
+  \node[lab, below] at ($(conf-e)!0.5!(policy-w)+(0,-2)$) {$\hat p_i(d)$};
+  \draw[flow] (policy-e) -- (out-w);
+  \node[lab, above] at (407.75,134.5) {$P_i$};
+  \draw[flow] (rated-e) -- (aipw-w);
+  \draw[flow] (aipw-e) -- (rdd-w);
+  \draw[flow] (343,72) -- (policy-s);
+  \node[lab, right] at (345,84) {$r(s)$};
+\end{tikzpicture}
+\end{document}

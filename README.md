@@ -9,8 +9,9 @@ Replication package for the article
 
 The repository contains the code that rebuilds the study sample from the public Olist data, runs every experiment and
 check, and regenerates every table, figure and number reported in the article, together with the outputs of the
-reported run. Release v1.0.0 is the version used in the article. It is archived on Zenodo with the DOI
-[10.5281/zenodo.25829619](https://doi.org/10.5281/zenodo.25829619); the DOI [10.5281/zenodo.25829618](https://doi.org/10.5281/zenodo.25829618) refers to all versions.
+reported run. Release v1.0.1 is the version used in the article. It adds the TikZ source of Figure 1 to release
+v1.0.0 ([10.5281/zenodo.25829619](https://doi.org/10.5281/zenodo.25829619)); the code and the outputs are unchanged.
+The DOI [10.5281/zenodo.25829618](https://doi.org/10.5281/zenodo.25829618) refers to all versions.
 
 ## Contents
 
@@ -23,7 +24,7 @@ tools/                      manifest check, LaTeX macro generator, claim checker
 outputs/                    tables, figures, LaTeX tables and macros, and manifest of the reported run
 outputs_extra/              independent recomputation of reported numbers from the raw files
 data/README.md              how to obtain the Olist data (not redistributed)
-docs/                       evidence on the data and on the pilot run
+docs/                       evidence on the data and on the pilot run; TikZ source of Figure 1
 Dockerfile                  container with the library versions of the reported run
 ```
 
@@ -143,7 +144,8 @@ python tests/test_p2du.py              23 unit tests (or: python -m pytest tests
 | Table 3 (models after calibration) | `manuscript/table2_rq1_models.csv` |
 | Table 4 (low-rating risk by deviation) | `manuscript/table5_rq2.csv` |
 | Table 5 (quoting policies) | `manuscript/table6_rq3.csv` |
-| Fig. 1, Fig. 2 | `figures/fig01_framework`, `fig02_data_context` |
+| Fig. 1 | `docs/figures/framework.tex` and `.pdf` (TikZ; `figures/fig01_framework` is the same diagram drawn by the pipeline) |
+| Fig. 2 | `figures/fig02_data_context` |
 | Fig. 3, Fig. 4 | `figures/fig05_rq1_censoring`, `fig06_rq1_time` |
 | Fig. 5 | `figures/fig09_rq2_response` |
 | Fig. 6, Fig. 7 | `figures/fig13_rq3_frontier`, `fig14_rq3_anatomy` |
@@ -187,7 +189,7 @@ research question with their source tables, and `outputs/manuscript/TABLE_INDEX.
   around the end of the sequence of windows, so that the first and last windows are drawn as often as the others; the
   stages `inference` to `manifest` were run again (code hash `3b64fdd5c09a`), which changed bootstrap intervals and
   p-values but no estimate. Last, the header comments of 15 source files were reworded and the stage `manifest` was
-  run again (code hash `c48ef957de35`, the code of release v1.0.0, recorded in `outputs/manifest.json`); no statement of
+  run again (code hash `c48ef957de35`, the code of releases v1.0.0 and v1.0.1, recorded in `outputs/manifest.json`); no statement of
   the code changed. Every estimate of the first run kept its value; the code that fits the main models is the same
   in all runs.
 - The quantile average and the wider tuning grids were introduced after a pilot run that used origins of both 2017
