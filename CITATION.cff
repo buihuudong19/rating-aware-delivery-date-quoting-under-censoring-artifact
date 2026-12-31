@@ -3,7 +3,7 @@ message: "If you use this code, please cite the article below."
 title: "Code for: Rating-Aware Delivery-Date Quoting with Censoring-Adjusted Conformal Upper Bounds in E-Commerce"
 authors:
   - name: "Anonymous"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-31"
 license: MIT
 keywords: [due-date quoting, lead-time quotation, conformal prediction, censoring, IPCW, online ratings, e-commerce, Olist]
